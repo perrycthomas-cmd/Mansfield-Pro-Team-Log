@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#173e2b" />
+  <title>Perry's Training Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">M</div><div><strong>Mansfield</strong><span>Training Portal</span></div></div>
+      <div class="role-toggle" aria-label="View selection">
+        <button class="role active" data-role="athlete">Athlete</button>
+        <button class="role" data-role="coach">Coach</button>
+      </div>
+      <label class="field-label" for="athleteSelect">Athlete</label>
+      <select id="athleteSelect"></select>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom">
+        <button class="ghost full" id="exportBtn">Export data</button>
+        <button class="ghost full" id="resetBtn">Reset demo</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow" id="eyebrow">TRAINING OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="date-control"><button id="prevWeek" aria-label="Previous week">‹</button><input type="date" id="workingDate"><button id="nextWeek" aria-label="Next week">›</button></div>
+      </header>
+      <section id="app" class="content"></section>
+    </main>
+  </div>
+
+  <dialog id="sessionDialog">
+    <form method="dialog" id="sessionForm">
+      <div class="dialog-head"><div><p class="eyebrow">COACH PLANNER</p><h2 id="dialogTitle">Add workout</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="sessionId">
+      <div class="form-grid four">
+        <label>Date<input id="sessionDate" type="date" required></label>
+        <label>Session<select id="sessionSlot"><option>AM</option><option>PM</option><option>Other</option></select></label>
+        <label>Mode<select id="sessionMode"></select></label>
+        <label>Intensity<select id="sessionIntensity"></select></label>
+      </div>
+      <label>Workout description<textarea id="sessionDescription" rows="3" placeholder="Classic L3, 4–6 × 8 min, 2 min recovery" required></textarea></label>
+      <div class="form-grid four">
+        <label>Duration (hours)<input id="sessionHours" type="number" min="0" max="12" step="0.25" value="1.5"></label>
+        <label>Training load<input id="sessionLoad" type="number" min="0" step="1" value="0"></label>
+        <label>L3 hours<input id="sessionL3" type="number" min="0" max="12" step="0.05" value="0"></label>
+        <label>L4 hours<input id="sessionL4" type="number" min="0" max="12" step="0.05" value="0"></label>
+      </div>
+      <label>Coach notes<textarea id="sessionNotes" rows="3" placeholder="Technique cues, terrain, fueling, lactate targets…"></textarea></label>
+      <div class="dialog-actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" id="saveSessionBtn" value="default">Save workout</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="logDialog">
+    <form method="dialog" id="logForm">
+      <div class="dialog-head"><div><p class="eyebrow">ATHLETE LOG</p><h2>Complete workout</h2></div><button class="icon-button" value="cancel">×</button></div>
+      <input type="hidden" id="logPlanId">
+      <div class="form-grid three">
+        <label>Date<input id="logDate" type="date" required></label>
+        <label>Duration (hours)<input id="logHours" type="number" min="0" max="12" step="0.05"></label>
+        <label>RPE (1–10)<input id="logRpe" type="number" min="1" max="10" step="1" value="5"></label>
+      </div>
+      <label>What did you do?<textarea id="logDescription" rows="3"></textarea></label>
+      <div class="form-grid three">
+        <label>Overall feeling<select id="logFeeling"><option>Excellent</option><option>Good</option><option selected>Normal</option><option>Tired</option><option>Poor</option></select></label>
+        <label>Sleep (hours)<input id="logSleep" type="number" min="0" max="16" step="0.25"></label>
+        <label>Morning HRV<input id="logHrv" type="number" min="0" step="1"></label>
+      </div>
+      <label>Athlete comments<textarea id="logComments" rows="3" placeholder="How it felt, conditions, pain, fueling…"></textarea></label>
+      <div class="dialog-actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" id="saveLogBtn" value="default">Save completed workout</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
